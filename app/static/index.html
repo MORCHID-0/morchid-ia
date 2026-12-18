@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101b2a">
+<title>MORCHID — Stay beyond ordinary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">M</span><span>MORCHID</span></a>
+  <nav><a href="#stays">Discover</a><a href="#ai">AI Concierge</a><a href="#partners">For hotels</a></nav>
+  <div class="nav-actions"><button class="btn btn-ghost" id="loginOpen">Log in</button><button class="btn btn-light" id="registerOpen">Join MORCHID</button><button class="menu" id="menuBtn">☰</button></div>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-bg"></div><div class="hero-content">
+  <div class="eyebrow"><span></span> THE WORLD, MORE PERSONAL</div>
+  <h1>Find a stay that<br><em>feels like yours.</em></h1>
+  <p>Discover remarkable places, make confident choices, and let AI shape a journey around you.</p>
+  <a class="btn btn-gold" href="#stays">Explore stays <span>↗</span></a>
+ </div>
+ <div class="hero-note"><b>01 / DISCOVER</b><span>Thoughtful stays. Better journeys.</span></div>
+</section>
+<section class="search-wrap" id="stays">
+ <form id="searchForm" class="search-panel">
+  <label><span>DESTINATION</span><input id="searchQuery" placeholder="City, country or hotel"></label>
+  <label><span>MAX. NIGHTLY BUDGET</span><input id="maxPrice" type="number" min="1" placeholder="Any budget"></label>
+  <button class="btn btn-dark" type="submit">Search stays <span>→</span></button>
+ </form>
+ <div class="section-head"><div><div class="eyebrow dark-eye">CURATED DISCOVERY</div><h2>Places worth <em>the journey.</em></h2></div><p>Explore sample properties from the MORCHID catalogue. Availability and live rates are not connected yet.</p></div>
+ <div id="hotelGrid" class="hotel-grid"><div class="loading">Discovering stays…</div></div>
+</section>
+<section class="ai-section" id="ai">
+ <div class="ai-copy"><div class="eyebrow"><span></span> YOUR PERSONAL TRAVEL CONCIERGE</div><h2>Good trips start<br>with <em>good questions.</em></h2><p>Tell MORCHID what matters — your budget, mood, destination or travel style. Get a thoughtful starting point for your next journey.</p>
+ <div class="ai-points"><span>✦ Personalised ideas</span><span>✦ Budget-aware suggestions</span><span>✦ Trip planning support</span></div></div>
+ <div class="chat-card"><div class="chat-top"><div class="ai-avatar">✦</div><div><b>MORCHID AI</b><small>Travel concierge · Ready to help</small></div><span class="online"></span></div>
+ <div id="chatMessages" class="chat-messages"><div class="bubble bot">Hello, traveller. Where are you dreaming of going? Tell me your budget and the kind of stay you love.</div></div>
+ <form id="chatForm" class="chat-input"><input id="chatText" placeholder="e.g. A quiet beach stay in Morocco under $120…" required><button aria-label="Send">↑</button></form><small class="chat-disclaimer">AI suggestions are informational. Confirm all details with the property.</small></div>
+</section>
+<section class="partner-section" id="partners"><div><div class="eyebrow dark-eye">GROW WITH MORCHID</div><h2>Your property.<br><em>A wider world.</em></h2><p>Join our early partner network. Create a property profile and manage booking requests from one place.</p><button class="btn btn-dark" id="partnerOpen">Become a hotel partner <span>→</span></button></div><div class="partner-art"><div class="art-card"><span>THE MORCHID PARTNER SPACE</span><b>More visibility.<br>More possibility.</b><i>✦</i></div></div></section>
+<section class="dashboard" id="dashboard" hidden><div class="section-head"><div><div class="eyebrow dark-eye">YOUR MORCHID SPACE</div><h2>Welcome, <em id="userName">traveller.</em></h2></div><button class="btn btn-ghost" id="logoutBtn">Log out</button></div><div id="dashboardContent"></div></section>
+</main>
+<footer><a class="brand" href="#"><span class="brand-mark">M</span><span>MORCHID</span></a><span>© 2026 MORCHID. Crafted for curious travellers.</span><span>Discover · Stay · Belong</span></footer>
+
+<div class="modal" id="authModal"><div class="modal-box"><button class="close" data-close>×</button><div class="eyebrow dark-eye">WELCOME TO MORCHID</div><h3 id="authTitle">Your next chapter awaits.</h3>
+<form id="authForm"><div id="nameField"><label>Your name<input id="authName" placeholder="Full name"></label></div><label>Email address<input id="authEmail" type="email" required placeholder="you@example.com"></label><label>Password<input id="authPassword" type="password" minlength="8" required placeholder="At least 8 characters"></label><div id="roleField"><label>Account type<select id="authRole"><option value="guest">Traveller account</option><option value="partner">Hotel partner account</option></select></label></div><button class="btn btn-dark full" id="authSubmit">Create account</button><p class="form-note" id="authSwitch">Already have an account? <a href="#" id="switchAuth">Log in</a></p></form><p class="error" id="authError"></p></div></div>
+<div class="modal" id="bookingModal"><div class="modal-box"><button class="close" data-close>×</button><div class="eyebrow dark-eye">YOUR STAY BEGINS HERE</div><h3 id="bookingTitle">Request a stay</h3><form id="bookingForm"><input id="bookingHotel" type="hidden"><label>Check-in<input id="checkIn" type="date" required></label><label>Check-out<input id="checkOut" type="date" required></label><label>Guests<input id="bookingGuests" type="number" min="1" max="20" value="2" required></label><button class="btn btn-dark full">Send booking request</button></form><p class="form-note">This is a request only. The property must confirm it. No payment is taken.</p><p class="error" id="bookingError"></p></div></div>
+<div class="toast" id="toast"></div>
+<script src="/static/app.js"></script>
+</body></html>
